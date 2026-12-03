@@ -65,3 +65,58 @@ footer{border-top:1px solid var(--line);padding:24px 7vw;display:flex;justify-co
   min-height: 24px;
   font-size: 0.9rem;
 }
+
+
+/* Collective comments */
+.comment-section {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.comment-section h3 {
+  font: 500 19px var(--serif);
+  margin: 0 0 14px;
+}
+
+.comment-entry {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.comment-entry p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.no-comments {
+  font-size: 11px;
+  color: #858e89;
+}
+
+.comment-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.comment-form textarea {
+  min-height: 65px;
+  resize: vertical;
+  font: 12px var(--sans);
+}
+
+.comment-form .button {
+  justify-self: start;
+  padding: 11px 16px;
+}
+
+.comment-feedback {
+  font-size: 11px;
+  color: #9a5147;
+  margin: 0;
+}
