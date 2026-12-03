@@ -11,6 +11,7 @@ const gate = document.getElementById("access-gate");
 const form = document.getElementById("access-form");
 const feedback = document.getElementById("access-feedback");
 const submitButton = form.querySelector("button");
+feedback.textContent = "Diagnostic: access.js is running.";
 
 const STORAGE_KEY = "next-chapter-access-expiry";
 
