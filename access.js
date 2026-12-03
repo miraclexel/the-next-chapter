@@ -1,4 +1,4 @@
-const SUPABASE_URL = "https://fsvwxgrdgwicjrysnjkg.supabase.co";
+(function () {const SUPABASE_URL = "https://fsvwxgrdgwicjrysnjkg.supabase.co";
 const SUPABASE_KEY = "sb_publishable_EorWwAMzkzVCKAq1ijTI1g_64s8O3k5";
 
 const client = window.supabase.createClient(
@@ -64,4 +64,4 @@ form.addEventListener("submit", async (event) => {
     submitButton.disabled = false;
     submitButton.textContent = "Enter event →";
   }
-});
+});})();
