@@ -99,3 +99,72 @@ if (form) {
     }
   });
 }
+
+// Live collective wall
+const wall = document.querySelector("#wall-grid");
+
+if (wall) {
+  const wallFeedback = document.querySelector("#wall-feedback");
+  const wallCount = document.querySelector("#wall-count");
+
+  async function loadContributions() {
+    wallFeedback.textContent = "Loading contributions...";
+
+    try {
+      const { data, error } = await client
+        .from("contributions")
+        .select("id, category, content, created_at")
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      wall.innerHTML = "";
+
+      if (!data.length) {
+        wallFeedback.textContent =
+          "No contributions yet. Be the first to share your thoughts.";
+        wallCount.textContent = "0 CONTRIBUTIONS";
+        return;
+      }
+
+      data.forEach((item, index) => {
+        const card = document.createElement("article");
+        card.className = "thought-card thought-light";
+
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = item.category.toUpperCase();
+
+        const quote = document.createElement("blockquote");
+        quote.textContent = item.content;
+
+        const bottom = document.createElement("div");
+        bottom.className = "card-bottom";
+
+        const label = document.createElement("span");
+        label.textContent = "SHARED WITH THE COLLECTIVE";
+
+        const number = document.createElement("span");
+        number.textContent =
+          String(index + 1).padStart(2, "0");
+
+        bottom.append(label, number);
+        card.append(tag, quote, bottom);
+        wall.appendChild(card);
+      });
+
+      wallFeedback.textContent = "";
+      wallCount.textContent =
+        data.length + (data.length === 1
+          ? " CONTRIBUTION"
+          : " CONTRIBUTIONS");
+
+    } catch (error) {
+      console.error("Collective wall error:", error);
+      wallFeedback.textContent =
+        "We couldn't load contributions. Please refresh and try again.";
+    }
+  }
+
+  loadContributions();
+}
